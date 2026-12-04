@@ -20,7 +20,7 @@
 #'  are used as fixed effects in the used model
 #' @param simvar character element: name of the variable that contains the
 #' random effect we want to simulate along (e.g. subject number or stimuli number)
-#' in the used data frame
+#' in the used data frame. Group IDs can be numeric, factors, or character values.
 #' @param steps vector of integers: steps of "simvar" you want to test power
 #' of (e.g. different sample sizes)
 #' @param critical_value integer: z/t value to test if a given fixed effect
@@ -126,7 +126,7 @@ mixedpower <- function(model, data, fixed_effects, simvar,
 #'  are used as fixed effects in the used model
 #' @param simvar character element: name of the variable that contains the
 #' random effect we want to simulate along (e.g. subject number or stimuli number)
-#' in data
+#' in data. Group IDs can be numeric, factors, or character values.
 #' @param steps vector of integers: steps for "simvar" you want to test power
 #' of
 #' @param R2var character: name of second random effect we want to vary

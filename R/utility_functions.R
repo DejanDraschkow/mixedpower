@@ -471,12 +471,14 @@ check_input <- function(model, data, fixed_effects, simvar,
 
 
   # -------- simvar ---------- #
-  if (is.numeric(data[[simvar]]) == F){
-    stop('"simvar" needs to be numeric. Consider creating a numeric dummy variable.')
+  sim_ids <- data[[simvar]]
+  if (!(is.numeric(sim_ids) || is.factor(sim_ids) || is.character(sim_ids)) ||
+      !is.null(dim(sim_ids))) {
+    stop('"simvar" must name a column with numeric, factor, or character IDs.')
   }
 
-  # make sure that simvar is also continous
-  data[[simvar]] <- as.numeric(as.factor(data[[simvar]]))
+  # Recode observed groups to consecutive IDs for simulation.
+  data[[simvar]] <- as.numeric(factor(sim_ids))
 
   # -------- steps ---------- #
   if(is.numeric(steps) == F | length(steps) < 1){
