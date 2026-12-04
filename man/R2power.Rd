@@ -29,7 +29,7 @@ are used as fixed effects in the used model}
 
 \item{simvar}{character element: name of the variable that contains the
 random effect we want to simulate along (e.g. subject number or stimuli number)
-in data}
+in data. Group IDs can be numeric, factors, or character values.}
 
 \item{steps}{vector of integers: steps for "simvar" you want to test power
 of}
